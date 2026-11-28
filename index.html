@@ -373,7 +373,7 @@
 
               <div>
                 <label for="buyer-city" class="block text-xs font-semibold text-slate-300 mb-1.5">Kota / Kabupaten Tujuan Pengiriman <span class="text-rose-400">*</span></label>
-                <input type="text" id="buyer-city" list="cities-datalist" required maxlength="60" placeholder="Ketik kota tujuan (misal: Bogor, Tangerang, Surabaya)" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
+                <input type="text" id="buyer-city" list="cities-datalist" required maxlength="60" placeholder="Pilih/ketik Bandung, Kota Bandung, Kab. Bandung, Cimahi..." class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
               </div>
 
               <div>
@@ -482,7 +482,7 @@
 
               <div>
                 <label for="sup-city" class="block text-xs font-semibold text-slate-300 mb-1.5">Domisili Kota / Kabupaten Gudang <span class="text-rose-400">*</span></label>
-                <input type="text" id="sup-city" list="cities-datalist" required maxlength="60" placeholder="Ketik kota lokasi gudang/kandang" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 outline-none" />
+                <input type="text" id="sup-city" list="cities-datalist" required maxlength="60" placeholder="Pilih/ketik Bandung, Kota Bandung, Kab. Bandung, Cimahi..." class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 outline-none" />
               </div>
 
               <div>
@@ -637,8 +637,8 @@
 
               <!-- Quick Preset Prompts -->
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-ai-preset="Saya butuh ayam broiler hidup 1.5 ton untuk Bogor besok pagi, sistem timbang bayar." class="ai-preset-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">
-                  + Tanya Ayam Broiler Bogor
+                <button type="button" data-ai-preset="Saya butuh ayam broiler hidup 1.5 ton untuk Bandung besok pagi, sistem timbang bayar." class="ai-preset-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">
+                  + Tanya Ayam Broiler Bandung
                 </button>
                 <button type="button" data-ai-preset="Kami supplier biji plastik PP PK Mesh 100 di Tangerang, stok 20 ton, harga modal Rp 13.500/kg." class="ai-preset-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">
                   + Daftar Stok Plastik
@@ -838,7 +838,7 @@ Hanya kirim ringkasan alert ke WhatsApp Pemilik saat status DEAL_TERKUNCI atau D
 
               <div>
                 <label for="doc-buyer-city" class="block text-xs font-semibold text-slate-300 mb-1">Kota Tujuan Kirim</label>
-                <input type="text" id="doc-buyer-city" value="Tangerang" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:border-blue-500 outline-none" />
+                <input type="text" id="doc-buyer-city" list="cities-datalist" value="Bandung" class="w-full rounded-xl bg-navy-950 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:border-blue-500 outline-none" />
               </div>
 
               <div>
@@ -976,7 +976,7 @@ Hanya kirim ringkasan alert ke WhatsApp Pemilik saat status DEAL_TERKUNCI atau D
         <div id="subpanel-vendors" class="admin-subpanel hidden space-y-4">
           <div class="bg-navy-900 border border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2 flex-1">
-              <input type="text" id="filter-vendor-city" placeholder="Cari Kota (Bogor, Tangerang, Surabaya...)" class="rounded-xl bg-navy-950 border border-slate-700 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
+              <input type="text" id="filter-vendor-city" list="cities-datalist" placeholder="Cari Kota (Bandung, Kota Bandung, Kab. Bandung, Cimahi...)" class="rounded-xl bg-navy-950 border border-slate-700 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
               <select id="filter-vendor-pathway" class="rounded-xl bg-navy-950 border border-slate-700 px-3.5 py-2 text-xs sm:text-sm text-white focus:border-blue-500 outline-none">
                 <option value="all">Semua 11 Jalur Komoditas</option>
               </select>
@@ -1022,20 +1022,28 @@ Hanya kirim ringkasan alert ke WhatsApp Pemilik saat status DEAL_TERKUNCI atau D
 
   </main>
 
-  <!-- CITIES DATALIST -->
+  <!-- CITIES DATALIST (INCLUDING BANDUNG & REGIONAL AREAS) -->
   <datalist id="cities-datalist">
-    <option value="Medan">
-    <option value="Bogor">
-    <option value="Jakarta">
-    <option value="Tangerang">
-    <option value="Bekasi">
-    <option value="Depok">
-    <option value="Purwakarta">
-    <option value="Karawang">
-    <option value="Subang">
+    <option value="Bandung">
+    <option value="Kota Bandung">
+    <option value="Kab. Bandung">
+    <option value="Kab. Bandung Barat">
+    <option value="Cimahi">
+    <option value="Sumedang">
+    <option value="Garut">
+    <option value="Tasikmalaya">
     <option value="Cianjur">
     <option value="Sukabumi">
+    <option value="Bogor">
+    <option value="Bekasi">
+    <option value="Depok">
+    <option value="Karawang">
+    <option value="Purwakarta">
+    <option value="Subang">
     <option value="Cirebon">
+    <option value="Jakarta">
+    <option value="Tangerang">
+    <option value="Medan">
     <option value="Semarang">
     <option value="Surabaya">
     <option value="Sidoarjo">
